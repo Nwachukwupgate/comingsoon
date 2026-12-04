@@ -1,6 +1,6 @@
-import { useTranslations } from "next-intl";
-import CountUp from "@/components/ui/CountUp";
-import { stats } from "@/content/stats";
+import { useTranslations } from "@v3/i18n/text";
+import CountUp from "@v3/components/ui/CountUp";
+import { stats } from "@v3/content/stats";
 
 /** Shows only stats with a confirmed value (content/stats.ts). */
 export default function StatsCounter() {

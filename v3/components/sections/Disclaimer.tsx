@@ -1,5 +1,5 @@
 import { Info } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@v3/i18n/text";
 
 /** Required on both investment pages. Do not remove or hide. */
 export default function Disclaimer({ text, className = "", compact = false }: { text: string; className?: string; compact?: boolean }) {

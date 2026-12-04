@@ -1,10 +1,10 @@
-import { useTranslations } from "next-intl";
-import SiteLink from "@/components/ui/SiteLink";
-import WhatsAppIcon from "@/components/layout/WhatsAppIcon";
-import { site } from "@/content/site";
-import { whatsappHref } from "@/lib/href";
-import type { PageKey } from "@/lib/pages";
-import type { ServiceKey } from "@/content/services";
+import { useTranslations } from "@v3/i18n/text";
+import SiteLink from "@v3/components/ui/SiteLink";
+import WhatsAppIcon from "@v3/components/layout/WhatsAppIcon";
+import { site } from "@v3/content/site";
+import { whatsappHref } from "@v3/lib/href";
+import type { PageKey } from "@v3/lib/pages";
+import type { ServiceKey } from "@v3/content/services";
 
 type Props = { title: string; body: string; page: PageKey; service?: ServiceKey };
 

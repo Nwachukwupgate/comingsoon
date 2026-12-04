@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, type FormEvent } from "react";
-import { detailErrors, detailFields, serviceOptions, type ServiceOption } from "@/lib/enquiry";
+import { detailErrors, detailFields, serviceOptions, type ServiceOption } from "@v3/lib/enquiry";
 import { ContactFields, Field, Honeypot, RadioCards } from "./fields";
 import { Failed, Sent } from "./Outcome";
 import { useEnquiry } from "./useEnquiry";
@@ -55,7 +55,7 @@ export default function EnquiryForm({ service }: { service?: ServiceOption }) {
       const found = detailErrors(chosen!, values);
       return Object.keys(found).length ? setErrors(found) : go(2);
     }
-    const { contactSchema, fieldErrors } = await import("@/lib/enquirySchema");
+    const { contactSchema, fieldErrors } = await import("@v3/lib/enquirySchema");
     const r = contactSchema.safeParse(values);
     if (!r.success) return setErrors(fieldErrors(r.error));
     const details = Object.fromEntries(detailFields[chosen!].map((f) => [f.name, values[f.name] ?? ""]));

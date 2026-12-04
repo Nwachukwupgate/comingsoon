@@ -1,9 +1,9 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
-import WhatsAppIcon from "@/components/layout/WhatsAppIcon";
-import { site } from "@/content/site";
-import { whatsappHref } from "@/lib/href";
-import type { PageKey } from "@/lib/pages";
+import { useTranslations } from "@v3/i18n/text";
+import WhatsAppIcon from "@v3/components/layout/WhatsAppIcon";
+import { site } from "@v3/content/site";
+import { whatsappHref } from "@v3/lib/href";
+import type { PageKey } from "@v3/lib/pages";
 
 export default function ContactLinks({ page, address = false }: { page: PageKey; address?: boolean }) {
   const t = useTranslations("common");

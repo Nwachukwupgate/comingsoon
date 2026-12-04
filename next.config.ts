@@ -14,19 +14,21 @@ const skip = ["api/", "_next/", ".*\\.", ...locales.map((l) => `${l}(?:/|$)`)].j
 const rest = launched ? `/:path((?!${skip}).+)` : `${basePath}/:path*`;
 const root = basePath || "/";
 
-/* v3 is its own site (the v3 folder), deployed as a separate Vercel project.
-   V3_ORIGIN is that project's address, e.g. https://upsworth-v3.vercel.app.
-   When it is set, visitors to /v3 here are served that site, under this domain
-   (Next.js "multi-zones"). */
-const v3Origin = process.env.V3_ORIGIN?.replace(/\/+$/, "");
-const v3 = v3Origin
-  ? [
-      { source: "/v3", destination: `${v3Origin}/v3` },
-      { source: "/v3/:path*", destination: `${v3Origin}/v3/:path*` },
-      // Its scripts, images and footage (filesPath in v3/content/site.ts).
-      { source: "/v3-static/:path+", destination: `${v3Origin}/v3-static/:path+` },
-    ]
-  : [];
+/* v3 lives in app/v3/[locale], built once per language like v2, and is served
+   at /v3/... in the same way: the language cookie picks the built page. Its own
+   files are in public/v3-static, its API routes in app/v3/api. */
+const v3Rest = `/v3/:path((?!api/|${locales.map((l) => `${l}(?:/|$)`).join("|")}).+)`;
+const v3 = [
+  ...others.flatMap((l) => {
+    const has = [{ type: "cookie" as const, key: languageCookie, value: l }];
+    return [
+      { source: "/v3", has, destination: `/v3/${l}` },
+      { source: v3Rest, has, destination: `/v3/${l}/:path` },
+    ];
+  }),
+  { source: "/v3", destination: `/v3/${defaultLocale}` },
+  { source: v3Rest, destination: `/v3/${defaultLocale}/:path` },
+];
 
 const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
@@ -36,6 +38,11 @@ const config: NextConfig = {
       ...locales.flatMap((l) => [
         { source: `/${l}`, destination: root, permanent: false },
         { source: `/${l}/:path*`, destination: `${basePath}/:path*`, permanent: false },
+      ]),
+      // v3's built pages are not public addresses either.
+      ...locales.flatMap((l) => [
+        { source: `/v3/${l}`, destination: "/v3", permanent: false },
+        { source: `/v3/${l}/:path*`, destination: "/v3/:path*", permanent: false },
       ]),
       ...(launched
         ? [

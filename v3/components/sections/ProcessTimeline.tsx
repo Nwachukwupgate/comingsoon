@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useScrollProgress } from "@/lib/useScrollProgress";
+import { useScrollProgress } from "@v3/lib/useScrollProgress";
 
 export type Step = { title: string; text?: string };
 type Props = { title: string; lead?: string; steps: Step[]; layout?: "rail" | "row"; className?: string };

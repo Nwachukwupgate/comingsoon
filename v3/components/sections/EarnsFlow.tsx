@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useTranslations } from "@v3/i18n/text";
 
 export default function EarnsFlow() {
   const t = useTranslations("logistics.earns");

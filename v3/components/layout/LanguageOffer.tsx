@@ -3,9 +3,9 @@
 import { X } from "lucide-react";
 import { useLocale } from "next-intl";
 import { useEffect, useState } from "react";
-import { languageOffer } from "@/content/language";
-import { dirOf, isLocale, type Locale } from "@/i18n/config";
-import { savedLanguage, switchLanguage } from "@/lib/language";
+import { languageOffer } from "@v3/content/language";
+import { dirOf, isLocale, type Locale } from "@v3/i18n/config";
+import { savedLanguage, switchLanguage } from "@v3/lib/language";
 
 const DISMISSED = "upsworth-language-offer";
 

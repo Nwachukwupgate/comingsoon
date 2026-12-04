@@ -2,8 +2,8 @@
 
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { languageEvent } from "@/lib/language";
-import { basePath } from "@/content/site";
+import { languageEvent } from "@v3/lib/language";
+import { basePath } from "@v3/content/site";
 
 export type Status = "idle" | "sending" | "sent" | "failed";
 

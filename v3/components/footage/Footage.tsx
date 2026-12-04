@@ -2,10 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type RefObject } from "react";
-import ArtPicture from "@/components/ui/ArtPicture";
+import ArtPicture from "@v3/components/ui/ArtPicture";
 import LoopVideo from "./LoopVideo";
-import type { Reel, View } from "@/lib/reel";
-import { useCanWebGL, useMotionMode } from "@/lib/useMotionMode";
+import type { Reel, View } from "@v3/lib/reel";
+import { useCanWebGL, useMotionMode } from "@v3/lib/useMotionMode";
 
 const FootageCanvas = dynamic(() => import("./FootageCanvas"), { ssr: false });
 

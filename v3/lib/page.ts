@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
-import { isLocale } from "@/i18n/config";
+import { isLocale } from "@v3/i18n/config";
 import type { PageKey } from "./pages";
 import { pageMetadata } from "./seo";
 

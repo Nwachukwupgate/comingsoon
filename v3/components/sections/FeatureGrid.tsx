@@ -1,4 +1,4 @@
-import Icon from "@/components/ui/Icon";
+import Icon from "@v3/components/ui/Icon";
 
 export type Feature = { icon: string; title: string; text?: string };
 

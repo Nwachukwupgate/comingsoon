@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { FormEvent } from "react";
-import { detailErrors, detailFields } from "@/lib/enquiry";
+import { detailErrors, detailFields } from "@v3/lib/enquiry";
 import { ContactFields, Field, Honeypot } from "./fields";
 import { Failed, Sent } from "./Outcome";
 import { useEnquiry } from "./useEnquiry";
@@ -14,7 +14,7 @@ export default function SourcingForm() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (status === "sending") return;
-    const { contactSchema, fieldErrors } = await import("@/lib/enquirySchema");
+    const { contactSchema, fieldErrors } = await import("@v3/lib/enquirySchema");
     const r = contactSchema.safeParse(values);
     const found = { ...detailErrors("sourcing", values), ...(r.success ? {} : fieldErrors(r.error)) };
     if (!r.success || Object.keys(found).length) return setErrors(found);

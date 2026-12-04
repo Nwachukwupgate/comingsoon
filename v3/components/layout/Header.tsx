@@ -3,11 +3,11 @@
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import Icon from "@/components/ui/Icon";
-import Logo from "@/components/ui/Logo";
-import SiteLink from "@/components/ui/SiteLink";
-import { services, servicePath } from "@/content/services";
-import { features } from "@/content/site";
+import Icon from "@v3/components/ui/Icon";
+import Logo from "@v3/components/ui/Logo";
+import SiteLink from "@v3/components/ui/SiteLink";
+import { services, servicePath } from "@v3/content/services";
+import { features } from "@v3/content/site";
 import LanguageSwitch from "./LanguageSwitch";
 import { usePageKey } from "./usePageKey";
 

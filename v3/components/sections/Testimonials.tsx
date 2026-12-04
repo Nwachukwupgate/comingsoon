@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
-import { testimonials } from "@/content/testimonials";
+import { useTranslations } from "@v3/i18n/text";
+import { testimonials } from "@v3/content/testimonials";
 import TestimonialCard from "./TestimonialCard";
 
 /** TODO: the owner must supply real testimonials (content/testimonials.ts).

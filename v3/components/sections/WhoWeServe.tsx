@@ -1,6 +1,6 @@
-import { useTranslations } from "next-intl";
-import Icon from "@/components/ui/Icon";
-import SectionHead from "@/components/ui/SectionHead";
+import { useTranslations } from "@v3/i18n/text";
+import Icon from "@v3/components/ui/Icon";
+import SectionHead from "@v3/components/ui/SectionHead";
 
 export default function WhoWeServe() {
   const t = useTranslations("serve");

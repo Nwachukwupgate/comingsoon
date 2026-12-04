@@ -3,9 +3,9 @@
 import { Languages } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent } from "react";
-import { languageNames, locales } from "@/i18n/config";
-import { savedLanguage, switchLanguage } from "@/lib/language";
-import { basePath } from "@/content/site";
+import { languageNames, locales } from "@v3/i18n/config";
+import { savedLanguage, switchLanguage } from "@v3/lib/language";
+import { basePath } from "@v3/content/site";
 
 /** Button named in the language it switches to. The form also works without JavaScript. */
 export default function LanguageSwitch({ className = "" }: { className?: string }) {

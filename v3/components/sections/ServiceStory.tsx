@@ -4,13 +4,13 @@ import { ArrowRight, Check } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Icon from "@/components/ui/Icon";
-import SiteLink from "@/components/ui/SiteLink";
-import { loadGsap } from "@/lib/gsap";
-import { startView, type Reel } from "@/lib/reel";
-import { useCanWebGL, useMotionMode } from "@/lib/useMotionMode";
+import Icon from "@v3/components/ui/Icon";
+import SiteLink from "@v3/components/ui/SiteLink";
+import { loadGsap } from "@v3/lib/gsap";
+import { startView, type Reel } from "@v3/lib/reel";
+import { useCanWebGL, useMotionMode } from "@v3/lib/useMotionMode";
 
-const FootageCanvas = dynamic(() => import("@/components/footage/FootageCanvas"), { ssr: false });
+const FootageCanvas = dynamic(() => import("@v3/components/footage/FootageCanvas"), { ssr: false });
 
 export type ServiceStep = {
   key: string;

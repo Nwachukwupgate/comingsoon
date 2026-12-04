@@ -1,7 +1,7 @@
 "use client";
 
-import { languageCookie, type Locale } from "@/i18n/config";
-import { basePath } from "@/content/site";
+import { languageCookie, type Locale } from "@v3/i18n/config";
+import { basePath } from "@v3/content/site";
 
 /** Forms listen for this and keep their answers. See components/forms/useEnquiry.ts. */
 export const languageEvent = "upsworth:language";

@@ -47,7 +47,7 @@ no people or brands are added or removed.
 ## Video footage
 
 Scroll-played footage and phone loops in `public/v3-static/footage/`, converted with
-`scripts/footage.mjs`. Both clips are from [Pexels](https://www.pexels.com) under
+`v3/scripts/footage.mjs`. Both clips are from [Pexels](https://www.pexels.com) under
 the [Pexels License](https://www.pexels.com/license/): free for commercial use, no
 attribution required. The clips themselves must not be resold or redistributed
 unchanged, so keep the source files out of the public folder.
@@ -57,8 +57,8 @@ unchanged, so keep the source files out of the public folder.
 | `footage/truck` | https://www.pexels.com/video/14554258/ (aerial view of a truck on a desert road) | 0 s to 9 s | Contrast 1.18, saturation 1.35 (the clip is shot flat) |
 | `footage/ship` | https://www.pexels.com/video/12008923/ (container ship and tug from above) | 0 s to 21 s | Light noise reduction on the water |
 
-To rebuild: `node scripts/footage.mjs <clip> truck --start 0 --end 9 --look 1.18,1.35`
-and `node scripts/footage.mjs <clip> ship --start 0 --end 21 --frames 60 --quality 40 --denoise --loop-seconds 6 --loop-crf 33`.
+To rebuild: `node v3/scripts/footage.mjs <clip> truck --start 0 --end 9 --look 1.18,1.35`
+and `node v3/scripts/footage.mjs <clip> ship --start 0 --end 21 --frames 60 --quality 40 --denoise --loop-seconds 6 --loop-crf 33`.
 
 ## Replacing an image
 

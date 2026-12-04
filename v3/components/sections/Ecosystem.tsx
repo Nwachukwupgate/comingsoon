@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import Icon from "@/components/ui/Icon";
-import Logo from "@/components/ui/Logo";
-import { useScrollProgress } from "@/lib/useScrollProgress";
+import Icon from "@v3/components/ui/Icon";
+import Logo from "@v3/components/ui/Logo";
+import { useScrollProgress } from "@v3/lib/useScrollProgress";
 
 type Props = {
   title: string;

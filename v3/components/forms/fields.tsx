@@ -2,8 +2,8 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, type ChangeEvent } from "react";
-import { callingCountries, countryName, defaultCallingCountry, flagFor } from "@/lib/countries";
-import type { DetailField } from "@/lib/enquiry";
+import { callingCountries, countryName, defaultCallingCountry, flagFor } from "@v3/lib/countries";
+import type { DetailField } from "@v3/lib/enquiry";
 
 type Common = {
   id: string;

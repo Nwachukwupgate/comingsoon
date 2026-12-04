@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
-import { site } from "@/content/site";
+import { useTranslations } from "@v3/i18n/text";
+import { site } from "@v3/content/site";
 
 export default function OfficeMap() {
   const t = useTranslations("contact");
