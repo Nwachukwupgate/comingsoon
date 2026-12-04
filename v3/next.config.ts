@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
-import { basePath, launched } from "./content/site";
+import { basePath, filesPath, launched } from "./content/site";
 import { defaultLocale, languageCookie, locales } from "./i18n/config";
 
 /* Pages live in app/[locale] and are built once per language. Visitors see one
@@ -15,7 +15,10 @@ const rest = launched ? `/:path((?!${skip}).+)` : `${basePath}/:path*`;
 const root = basePath || "/";
 
 const config: NextConfig = {
-  images: { formats: ["image/avif", "image/webp"] },
+  // Scripts, styles and resized images are served under filesPath, so they
+  // never clash with the main site's own files on the shared domain.
+  assetPrefix: filesPath,
+  images: { formats: ["image/avif", "image/webp"], path: `${filesPath}/_next/image` },
   async redirects() {
     return [
       // The built pages are not public addresses.
@@ -34,6 +37,9 @@ const config: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        { source: `${filesPath}/_next/:path+`, destination: "/_next/:path+" },
+        // API routes live at /api; the site's addresses put them under basePath.
+        ...(basePath ? [{ source: `${basePath}/api/:path*`, destination: "/api/:path*" }] : []),
         ...others.flatMap((l) => {
           const has = [{ type: "cookie" as const, key: languageCookie, value: l }];
           return [

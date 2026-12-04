@@ -16,7 +16,7 @@ export default async function ProcurementPage({ params }: PageProps) {
   const c = await getTranslations("common");
   return (
     <>
-      <PageHero title={t("title")} lead={t("lead")} image="/images/service-procurement.webp" alt={t("imageAlt")}>
+      <PageHero title={t("title")} lead={t("lead")} image="/v3-static/images/service-procurement.webp" alt={t("imageAlt")}>
         <a href="#enquiry" className="btn btn-primary">{c("makeEnquiry")}</a>
       </PageHero>
       <section className="section bg-white">

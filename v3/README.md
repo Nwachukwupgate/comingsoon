@@ -62,7 +62,7 @@ can then delete `app/api/enquiry`. Server-side validation no longer runs.
 | Testimonials | `content/testimonials.ts` |
 | Brand colours | top of `app/globals.css` |
 | Calling codes and default phone country | `lib/countries.ts` |
-| Logo | `public/brand/*.svg` (full, horizontal, mark; `-light` for dark backgrounds), shown by `components/ui/Logo.tsx`. Icons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` |
+| Logo | `public/v3-static/brand/*.svg` (full, horizontal, mark; `-light` for dark backgrounds), shown by `components/ui/Logo.tsx`. Icons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png` |
 
 **Stats:** a stat with `value: null` is hidden. Replace `null` once confirmed.
 
@@ -101,7 +101,7 @@ former 3D-rendered placeholders. The source files and licence notes are in
 | `story-building.webp`, `story-building-mobile.webp` | Real estate scroll story | 2000x1125, 1200x960 |
 | `dubai-skyline.webp` | About page header | 1600x1067 |
 | `service-*.webp` | Service cards, page headers and scroll-story stills | 1536x1024 or 1600x1067 |
-| `public/og/*.jpg` | Link previews | 1200x630 |
+| `public/v3-static/og/*.jpg` | Link previews | 1200x630 |
 
 ## Image sources
 
@@ -111,14 +111,14 @@ Keep it with the project when images are added or replaced.
 ## Replace 3D models
 
 The models are drawn in code (`components/three`). To use real ones, add any of
-these to `public/models` and redeploy. They are picked up automatically, centred
+these to `public/v3-static/models` and redeploy. They are picked up automatically, centred
 and scaled:
 
 - `skyline.glb` (home hero)
 - `truck.glb` (logistics, facing +X)
 - `building.glb` (real estate)
 
-Use compressed glTF (Draco is supported, decoder in `public/draco`) and aim for
+Use compressed glTF (Draco is supported, decoder in `public/v3-static/draco`) and aim for
 under 1.5 MB each. Update the matching still image so phones show the same thing.
 
 ## Motion and fallbacks
@@ -194,3 +194,16 @@ Names the site looks for: `dubai` (home hero), `truck` (logistics), `ship`
 its photograph instead. Pick 6 to 10 seconds of steady, forward motion, with no
 logos or number plates in view. Record the clip's source and licence in
 IMAGE-CREDITS.md.
+
+## Deploying at /v3 on the main domain
+
+v3 is its own Next.js app, served under the main site's domain (Next.js "multi-zones"):
+
+1. In Vercel, create a project from this repository with **Root Directory** set to `v3`.
+   Give it the same environment variables as the main site (`RESEND_API_KEY` and so on).
+2. In the main site's Vercel project, set `V3_ORIGIN` to the new project's address,
+   for example `https://upsworth-v3.vercel.app` (no trailing slash), then redeploy it.
+
+The main site then forwards `/v3/...` (pages and API routes) and `/v3-static/...`
+(scripts, styles, images and footage) to this project. That is why every file in
+`public/` sits under `public/v3-static/`, and why `assetPrefix` is set in `next.config.ts`.

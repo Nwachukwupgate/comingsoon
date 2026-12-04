@@ -14,6 +14,20 @@ const skip = ["api/", "_next/", ".*\\.", ...locales.map((l) => `${l}(?:/|$)`)].j
 const rest = launched ? `/:path((?!${skip}).+)` : `${basePath}/:path*`;
 const root = basePath || "/";
 
+/* v3 is its own site (the v3 folder), deployed as a separate Vercel project.
+   V3_ORIGIN is that project's address, e.g. https://upsworth-v3.vercel.app.
+   When it is set, visitors to /v3 here are served that site, under this domain
+   (Next.js "multi-zones"). */
+const v3Origin = process.env.V3_ORIGIN?.replace(/\/+$/, "");
+const v3 = v3Origin
+  ? [
+      { source: "/v3", destination: `${v3Origin}/v3` },
+      { source: "/v3/:path*", destination: `${v3Origin}/v3/:path*` },
+      // Its scripts, images and footage (filesPath in v3/content/site.ts).
+      { source: "/v3-static/:path+", destination: `${v3Origin}/v3-static/:path+` },
+    ]
+  : [];
+
 const config: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
@@ -34,6 +48,7 @@ const config: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        ...v3,
         ...others.flatMap((l) => {
           const has = [{ type: "cookie" as const, key: languageCookie, value: l }];
           return [

@@ -26,7 +26,7 @@ export default async function RealEstatePage({ params }: PageProps) {
   const testimonial = testimonials.find((x) => x.service === "realEstate");
   return (
     <>
-      <PageHero title={t("title")} lead={t("lead")} image="/images/service-real-estate.webp" alt={t("imageAlt")}>
+      <PageHero title={t("title")} lead={t("lead")} image="/v3-static/images/service-real-estate.webp" alt={t("imageAlt")}>
         <a href="#enquiry" className="btn btn-primary">{c("makeEnquiry")}</a>
       </PageHero>
       <section className="section bg-white">
@@ -71,11 +71,11 @@ export default async function RealEstatePage({ params }: PageProps) {
         </div>
       </section>
       <ScrollStory
-        reel={footage("building", "/images/story-building.webp", [0.65, 0.4])}
+        reel={footage("building", "/v3-static/images/story-building.webp", [0.65, 0.4])}
         title={t("story.title")}
         lead={t("story.lead")}
         points={t.raw("story.points") as string[]}
-        mobile="/images/story-building-mobile.webp"
+        mobile="/v3-static/images/story-building-mobile.webp"
         imageAlt={t("story.modelAlt")}
         closing={testimonial ? <TestimonialCard item={testimonial} /> : <Disclaimer text={t("disclaimer")} />}
       />

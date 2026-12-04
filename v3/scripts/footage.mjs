@@ -10,7 +10,7 @@
  * --loop-seconds 8: length of the phone loop.
  * --loop-crf 27: phone loop compression (higher is smaller and softer).
  *
- * Writes public/footage/<name>/:
+ * Writes public/v3-static/footage/<name>/:
  *   f/000.avif …  frames the desktop section scrubs through as the visitor scrolls
  *   poster.webp   still used before the frames load, and when motion is off
  *   loop.mp4      short, silent, looping clip for phones and tablets
@@ -51,7 +51,7 @@ const span = end - start;
 if (!(span > 0.5)) throw new Error(`Nothing to use between ${start}s and ${end}s (clip is ${duration.toFixed(1)}s).`);
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "public", "footage", name);
+const out = join(root, "public", "v3-static", "footage", name);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "f"), { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), "footage-"));
@@ -85,7 +85,7 @@ try {
   const meta = { frames: pngs.length, width: size.width, height: size.height };
   writeFileSync(join(out, "meta.json"), JSON.stringify(meta, null, 2) + "\n");
   const kb = (dir) => readdirSync(dir).reduce((n, f) => n + execFileSync("stat", ["-f%z", join(dir, f)]).toString() / 1, 0) / 1024;
-  console.log(`public/footage/${name}: ${meta.frames} frames at ${meta.width}x${meta.height}, ${Math.round(kb(join(out, "f")))} KB of frames`);
+  console.log(`public/v3-static/footage/${name}: ${meta.frames} frames at ${meta.width}x${meta.height}, ${Math.round(kb(join(out, "f")))} KB of frames`);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

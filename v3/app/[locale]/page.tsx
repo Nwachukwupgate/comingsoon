@@ -28,7 +28,7 @@ export default async function HomePage({ params }: PageProps) {
         secondTitle={t("hero.secondTitle")}
         secondLead={t("hero.secondLead")}
         imageAlt={t("hero.imageAlt")}
-        reel={footage("dubai", "/images/hero-skyline.webp", [0.75, 0.5])}
+        reel={footage("dubai", "/v3-static/images/hero-skyline.webp", [0.75, 0.5])}
         closing={featured && <TestimonialCard item={featured} />}
         actions={
           <>

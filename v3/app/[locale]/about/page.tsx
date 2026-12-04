@@ -20,7 +20,7 @@ export default async function AboutPage({ params }: PageProps) {
   const years = stats.find((s) => s.key === "years");
   return (
     <>
-      <PageHero title={t("title")} lead={t("lead")} image="/images/dubai-skyline.webp" alt={t("imageAlt")}>
+      <PageHero title={t("title")} lead={t("lead")} image="/v3-static/images/dubai-skyline.webp" alt={t("imageAlt")}>
         <SiteLink href="/contact" className="btn btn-primary">{c("talkToUs")}</SiteLink>
       </PageHero>
       <section className="section bg-white">

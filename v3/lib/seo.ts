@@ -11,7 +11,7 @@ export async function pageMetadata(locale: string, page: PageKey): Promise<Metad
   const title = t(`${page}.title`);
   const description = t(`${page}.description`);
   const url = siteHref(pagePaths[page]);
-  const image = `/og/${page}.jpg`;
+  const image = `/v3-static/og/${page}.jpg`;
   return {
     metadataBase: new URL(site.url),
     title: { absolute: title },

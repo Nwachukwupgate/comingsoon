@@ -16,6 +16,11 @@ export const launched: boolean = false;
 /** Path the marketing site is served from. Every internal link uses this. */
 export const basePath = launched ? "" : "/v3";
 
+/** Where this site's own files live: scripts, styles, images and footage.
+    v3 shares its domain with the main site, so they sit under their own
+    prefix rather than "/". The main site forwards it here (see ../next.config.ts). */
+export const filesPath = "/v3-static";
+
 export const site = {
   name: "Upsworth PMS",
   legalName: "Upsworth Project Management Services",
