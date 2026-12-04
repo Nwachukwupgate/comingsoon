@@ -3,9 +3,9 @@
 import { CircleCheck, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RefObject } from "react";
-import WhatsAppIcon from "@/components/layout/WhatsAppIcon";
-import { site } from "@/content/site";
-import { whatsappHref } from "@/lib/href";
+import WhatsAppIcon from "@v3/components/layout/WhatsAppIcon";
+import { site } from "@v3/content/site";
+import { whatsappHref } from "@v3/lib/href";
 
 export function Sent({ focusRef, onAgain }: { focusRef: RefObject<HTMLDivElement | null>; onAgain: () => void }) {
   const t = useTranslations("form.success");

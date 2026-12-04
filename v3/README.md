@@ -1,38 +1,28 @@
-# Upsworth PMS
+# Upsworth PMS v3
 
-One Next.js project with two parts:
+v3 is part of the main site (the folder above) and is served at `/v3`, next to
+the coming soon page at `/` and v2 at `/v2`. It deploys with the main site: no
+separate project or settings.
 
-| Address | What it is | Code |
-| --- | --- | --- |
-| `/` | Coming soon page | `pages/index.tsx` |
-| `/v3` | V3 marketing website (hidden from search engines until launch) | `app/[locale]` |
+| What | Where |
+| --- | --- |
+| Pages and API routes | `app/v3/[locale]`, `app/v3/api` (in the main site's `app/`) |
+| Components, text, settings | this folder, imported as `@v3/...` |
+| Images, footage, logo, link previews | `public/v3-static/` (in the main site's `public/`) |
+| Routing for `/v3/...` and its languages | the main site's `next.config.ts` |
 
-## Run it
+Run the main site (`npm run dev` in the folder above) and open http://localhost:3000/v3.
 
-Needs Node 20.9 or newer.
+v2 and v3 share one translation setup, which serves v2's text. So v3's server
+components import `useTranslations`, `getTranslations` and `getMessages` from
+`@v3/i18n/text`, which reads `v3/messages`. Client components use next-intl as
+usual: v3's layout passes them v3's text.
 
-```bash
-npm install
-npm run dev
-```
-
-Coming soon: http://localhost:3000. V3 site: http://localhost:3000/v3
-
-Other commands: `npm run build`, `npm start`, `npm run lint`, `npm run type-check`.
-
-## Launch the v3 site
-
-In `content/site.ts`, change `launched` to `true` and deploy. Then:
-
-- the v3 site moves to `/` and replaces the coming soon page,
-- `/v3/...` links redirect to the new addresses,
-- the no-index tag is removed and `sitemap.xml` lists every page.
-
-Set it back to `false` to undo.
+Moving v3 to `/` is not a switch here: it would replace the coming soon page and v2.
 
 ## Environment variables
 
-Copy `.env.example` to `.env`. On the host, add the same names in its settings.
+The main site's variables (its `.env.example`) cover v3 too.
 
 | Name | Needed | Purpose |
 | --- | --- | --- |
@@ -161,11 +151,8 @@ become a menu.
 
 ## Deploy
 
-**Vercel:** import the repository, add the environment variables, deploy.
-**Netlify:** the same; `netlify.toml` is ready and Next.js is detected.
-
-Check your host's terms for commercial use. Some free plans, including Vercel's
-Hobby plan, are for personal projects only.
+v3 deploys with the main site: push to `main` and the main site's Vercel project
+builds `/`, `/v2` and `/v3` together.
 
 ## Decisions made
 
@@ -180,13 +167,13 @@ Hobby plan, are for personal projects only.
 
 The hero, the home page services and the logistics, real estate and sourcing
 stories show real footage. On desktop it plays forward as the visitor scrolls
-(WebGL, `components/footage/`). On phones a short silent clip loops. With reduced
+(WebGL, `v3/components/footage/`). On phones a short silent clip loops. With reduced
 motion, or without WebGL, a still is shown.
 
 To add or replace a clip (needs ffmpeg):
 
 ```bash
-node scripts/footage.mjs ~/Downloads/truck.mp4 truck --start 2 --end 10
+node v3/scripts/footage.mjs ~/Downloads/truck.mp4 truck --start 2 --end 10
 ```
 
 Names the site looks for: `dubai` (home hero), `truck` (logistics), `ship`
@@ -194,16 +181,3 @@ Names the site looks for: `dubai` (home hero), `truck` (logistics), `ship`
 its photograph instead. Pick 6 to 10 seconds of steady, forward motion, with no
 logos or number plates in view. Record the clip's source and licence in
 IMAGE-CREDITS.md.
-
-## Deploying at /v3 on the main domain
-
-v3 is its own Next.js app, served under the main site's domain (Next.js "multi-zones"):
-
-1. In Vercel, create a project from this repository with **Root Directory** set to `v3`.
-   Give it the same environment variables as the main site (`RESEND_API_KEY` and so on).
-2. In the main site's Vercel project, set `V3_ORIGIN` to the new project's address,
-   for example `https://upsworth-v3.vercel.app` (no trailing slash), then redeploy it.
-
-The main site then forwards `/v3/...` (pages and API routes) and `/v3-static/...`
-(scripts, styles, images and footage) to this project. That is why every file in
-`public/` sits under `public/v3-static/`, and why `assetPrefix` is set in `next.config.ts`.

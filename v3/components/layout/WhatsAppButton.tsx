@@ -1,8 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { site } from "@/content/site";
-import { whatsappHref } from "@/lib/href";
+import { site } from "@v3/content/site";
+import { whatsappHref } from "@v3/lib/href";
 import { usePageKey } from "./usePageKey";
 import WhatsAppIcon from "./WhatsAppIcon";
 

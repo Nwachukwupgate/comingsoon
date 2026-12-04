@@ -1,4 +1,4 @@
-import { basePath } from "@/content/site";
+import { basePath } from "@v3/content/site";
 
 /** Turns "/about" into its public path, e.g. "/v3/about". Same in every language. */
 export const siteHref = (path: string) => `${basePath}${path === "/" ? "" : path}` || "/";

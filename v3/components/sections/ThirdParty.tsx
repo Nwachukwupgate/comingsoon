@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
-import SectionHead from "@/components/ui/SectionHead";
+import { useTranslations } from "@v3/i18n/text";
+import SectionHead from "@v3/components/ui/SectionHead";
 import FeatureGrid, { type Feature } from "./FeatureGrid";
 
 export default function ThirdParty({ className = "bg-mist-blue" }: { className?: string }) {

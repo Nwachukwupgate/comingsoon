@@ -1,11 +1,12 @@
 # Upsworth PMS
 
-One Next.js project with two parts:
+One Next.js project with three parts:
 
 | Address | What it is | Code |
 | --- | --- | --- |
 | `/` | Coming soon page | `pages/index.tsx` |
 | `/v2` | New marketing website (hidden from search engines until launch) | `app/[locale]` |
+| `/v3` | v3 of the website, with scroll-played footage (hidden from search engines) | `app/v3/[locale]` and `v3/`; see `v3/README.md` |
 
 ## Run it
 
@@ -16,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Coming soon: http://localhost:3000. New site: http://localhost:3000/v2
+Coming soon: http://localhost:3000. New site: http://localhost:3000/v2. v3: http://localhost:3000/v3
 
 Other commands: `npm run build`, `npm start`, `npm run lint`, `npm run type-check`.
 

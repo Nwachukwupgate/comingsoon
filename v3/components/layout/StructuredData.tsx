@@ -1,4 +1,4 @@
-import { site } from "@/content/site";
+import { site } from "@v3/content/site";
 
 export default function StructuredData() {
   const data = {

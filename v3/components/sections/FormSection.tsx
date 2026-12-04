@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import ContactLinks from "./ContactLinks";
-import type { PageKey } from "@/lib/pages";
+import type { PageKey } from "@v3/lib/pages";
 
 type Props = { id?: string; title: string; body: string; page: PageKey; children: ReactNode; className?: string };
 

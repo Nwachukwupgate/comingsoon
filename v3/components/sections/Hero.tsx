@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import Footage from "@/components/footage/Footage";
-import { loadGsap } from "@/lib/gsap";
-import { startView, type Reel } from "@/lib/reel";
-import { useMotionMode } from "@/lib/useMotionMode";
+import Footage from "@v3/components/footage/Footage";
+import { loadGsap } from "@v3/lib/gsap";
+import { startView, type Reel } from "@v3/lib/reel";
+import { useMotionMode } from "@v3/lib/useMotionMode";
 
 type Props = {
   title: string;

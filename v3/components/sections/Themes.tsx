@@ -1,5 +1,5 @@
-import { useTranslations } from "next-intl";
-import Icon from "@/components/ui/Icon";
+import { useTranslations } from "@v3/i18n/text";
+import Icon from "@v3/components/ui/Icon";
 
 type Item = { icon: string; title: string; text: string };
 

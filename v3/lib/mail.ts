@@ -1,5 +1,5 @@
 import { Resend } from "resend";
-import { site } from "@/content/site";
+import { site } from "@v3/content/site";
 
 /**
  * Sends a website email to the company inbox. Used by the enquiry forms and the

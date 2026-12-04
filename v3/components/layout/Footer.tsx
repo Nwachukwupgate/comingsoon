@@ -1,9 +1,9 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { useTranslations } from "next-intl";
-import Logo from "@/components/ui/Logo";
-import SiteLink from "@/components/ui/SiteLink";
-import { services, servicePath } from "@/content/services";
-import { site } from "@/content/site";
+import { useTranslations } from "@v3/i18n/text";
+import Logo from "@v3/components/ui/Logo";
+import SiteLink from "@v3/components/ui/SiteLink";
+import { services, servicePath } from "@v3/content/services";
+import { site } from "@v3/content/site";
 
 export default function Footer() {
   const t = useTranslations("footer");

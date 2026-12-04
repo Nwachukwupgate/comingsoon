@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
-import { launched, site } from "@/content/site";
-import { isLocale } from "@/i18n/config";
+import { getTranslations } from "@v3/i18n/text";
+import { launched, site } from "@v3/content/site";
+import { isLocale } from "@v3/i18n/config";
 import { siteHref } from "./href";
 import { pagePaths, type PageKey } from "./pages";
 

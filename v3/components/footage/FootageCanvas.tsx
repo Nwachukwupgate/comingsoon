@@ -12,7 +12,7 @@ import {
   Vector2,
   WebGLRenderer,
 } from "three";
-import { frameUrl, type Reel, type View } from "@/lib/reel";
+import { frameUrl, type Reel, type View } from "@v3/lib/reel";
 
 type Props = {
   reels: Reel[];

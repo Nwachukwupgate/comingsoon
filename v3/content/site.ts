@@ -5,21 +5,14 @@
  */
 
 /**
- * LAUNCH SWITCH
- * false: the coming soon page stays at "/", the v3 site is at "/v3" and is
- *        hidden from search engines.
- * true:  the v3 site moves to "/", "/v3/..." redirects to it, and search
- *        engines may index it.
+ * v3 is part of the main site and lives at "/v3". Until launch its pages tell
+ * search engines not to index them. Moving v3 to "/" is a separate change:
+ * it replaces the coming soon page and v2 (see the main site's README).
  */
 export const launched: boolean = false;
 
-/** Path the marketing site is served from. Every internal link uses this. */
-export const basePath = launched ? "" : "/v3";
-
-/** Where this site's own files live: scripts, styles, images and footage.
-    v3 shares its domain with the main site, so they sit under their own
-    prefix rather than "/". The main site forwards it here (see ../next.config.ts). */
-export const filesPath = "/v3-static";
+/** Path v3 is served from. Every internal link uses this. */
+export const basePath = "/v3";
 
 export const site = {
   name: "Upsworth PMS",

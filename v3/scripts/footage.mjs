@@ -50,7 +50,8 @@ const end = Math.min(opt.end || duration, duration);
 const span = end - start;
 if (!(span > 0.5)) throw new Error(`Nothing to use between ${start}s and ${end}s (clip is ${duration.toFixed(1)}s).`);
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+// The main site's folder: v3/scripts/../..
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const out = join(root, "public", "v3-static", "footage", name);
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "f"), { recursive: true });

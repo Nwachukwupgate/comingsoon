@@ -1,7 +1,7 @@
 "use client";
 
 import { useSelectedLayoutSegments } from "next/navigation";
-import type { PageKey } from "@/lib/pages";
+import type { PageKey } from "@v3/lib/pages";
 
 const bySlug: Record<string, PageKey> = {
   "project-management": "project",

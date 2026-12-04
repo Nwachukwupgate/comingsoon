@@ -1,4 +1,4 @@
-import type { Testimonial } from "@/content/testimonials";
+import type { Testimonial } from "@v3/content/testimonials";
 
 export default function TestimonialCard({ item }: { item: Testimonial }) {
   return (
