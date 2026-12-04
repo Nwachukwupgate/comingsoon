@@ -3,8 +3,8 @@
 V3 uses photography and real video footage instead of 3D renders. Two kinds of
 still image are on the site: licensed stock photography and AI-generated editorial
 images. Source files are in `imagery-sources/images/`; the site serves optimised
-WebP copies from `public/images/` and 1200x630 JPEG link previews from
-`public/og/`.
+WebP copies from `public/v3-static/images/` and 1200x630 JPEG link previews from
+`public/v3-static/og/`.
 
 ## AI-generated editorial images
 
@@ -37,7 +37,7 @@ recorded here for the project's own audit trail.
 | `service-real-estate.webp`, `story-building.webp`, `story-building-mobile.webp` | https://images.unsplash.com/photo-1486406146926-c627a92ad1ab |
 | `service-sourcing.webp` | https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3 |
 | `service-procurement.webp` | https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d |
-| Link-preview sources: home, about, contact (`public/og/*.jpg`) | photo-1512453979798, photo-1541888946425, photo-1486406146926 |
+| Link-preview sources: home, about, contact (`public/v3-static/og/*.jpg`) | photo-1512453979798, photo-1541888946425, photo-1486406146926 |
 
 Stock files were cropped to 3:2 where needed, resized, and converted to WebP.
 The originals are kept in `imagery-sources/images/` so the crops can be rebuilt
@@ -46,7 +46,7 @@ no people or brands are added or removed.
 
 ## Video footage
 
-Scroll-played footage and phone loops in `public/footage/`, converted with
+Scroll-played footage and phone loops in `public/v3-static/footage/`, converted with
 `scripts/footage.mjs`. Both clips are from [Pexels](https://www.pexels.com) under
 the [Pexels License](https://www.pexels.com/license/): free for commercial use, no
 attribution required. The clips themselves must not be resold or redistributed

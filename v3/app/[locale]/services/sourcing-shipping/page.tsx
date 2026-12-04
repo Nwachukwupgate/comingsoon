@@ -20,7 +20,7 @@ export default async function SourcingShippingPage({ params }: PageProps) {
   const testimonial = testimonials.find((x) => x.service === "sourcing");
   return (
     <>
-      <PageHero title={t("title")} lead={t("lead")} image="/images/service-sourcing.webp" alt={t("imageAlt")}>
+      <PageHero title={t("title")} lead={t("lead")} image="/v3-static/images/service-sourcing.webp" alt={t("imageAlt")}>
         <a href="#enquiry" className="btn btn-primary">{t("form.title")}</a>
       </PageHero>
       <section className="section bg-white">
@@ -32,7 +32,7 @@ export default async function SourcingShippingPage({ params }: PageProps) {
         </div>
       </section>
       <ScrollStory
-        reel={footage("ship", "/images/service-sourcing.webp", [0.62, 0.66], 1.05)}
+        reel={footage("ship", "/v3-static/images/service-sourcing.webp", [0.62, 0.66], 1.05)}
         title={t("story.title")}
         lead={t("story.lead")}
         points={t.raw("story.points") as string[]}

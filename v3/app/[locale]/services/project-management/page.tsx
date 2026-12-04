@@ -17,7 +17,7 @@ export default async function ProjectManagementPage({ params }: PageProps) {
   const c = await getTranslations("common");
   return (
     <>
-      <PageHero title={t("title")} lead={t("lead")} image="/images/service-project.webp" alt={t("imageAlt")}>
+      <PageHero title={t("title")} lead={t("lead")} image="/v3-static/images/service-project.webp" alt={t("imageAlt")}>
         <SiteLink href="/contact?service=project" className="btn btn-primary">{c("makeEnquiry")}</SiteLink>
       </PageHero>
       <section className="section bg-white">

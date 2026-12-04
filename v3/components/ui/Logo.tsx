@@ -18,7 +18,7 @@ export default function Logo({ layout = "horizontal", light = false, className =
   const { file, width, height } = files[layout];
   return (
     <Image
-      src={`/brand/${file}${light ? "-light" : ""}.svg`}
+      src={`/v3-static/brand/${file}${light ? "-light" : ""}.svg`}
       alt=""
       width={width}
       height={height}

@@ -94,7 +94,7 @@ export default function Hero({ title, lead, secondTitle, secondLead, imageAlt, r
         </div>
 
         <div className="relative mx-auto aspect-[6/5] w-full max-w-3xl lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:max-w-none">
-          <Footage reels={[reel]} view={view} alt={imageAlt} mobile="/images/hero-skyline-mobile.webp" eager tone="light" className="rtl:lg:-scale-x-100" />
+          <Footage reels={[reel]} view={view} alt={imageAlt} mobile="/v3-static/images/hero-skyline-mobile.webp" eager tone="light" className="rtl:lg:-scale-x-100" />
         </div>
 
           {/* Soft veil that keeps the text readable over the scene. */}

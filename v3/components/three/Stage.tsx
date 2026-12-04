@@ -74,7 +74,7 @@ function Wake({ progress }: { progress: Progress }) {
 
 export function SuppliedModel({ url, size = 8 }: { url: string; size?: number }) {
   // Draco decoder is served from public/draco, so nothing loads from a CDN.
-  const { scene } = useGLTF(url, "/draco/");
+  const { scene } = useGLTF(url, "/v3-static/draco/");
   const box = new THREE.Box3().setFromObject(scene);
   const dim = box.getSize(new THREE.Vector3());
   const mid = box.getCenter(new THREE.Vector3());
