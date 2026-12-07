@@ -2,7 +2,6 @@ import { Check } from "lucide-react";
 import { getTranslations } from "@v3/i18n/text";
 import EnquiryForm from "@v3/components/forms/EnquiryForm";
 import CTABand from "@v3/components/sections/CTABand";
-import Disclaimer from "@v3/components/sections/Disclaimer";
 import FeatureGrid, { type Feature } from "@v3/components/sections/FeatureGrid";
 import FormSection from "@v3/components/sections/FormSection";
 import PageHero from "@v3/components/sections/PageHero";
@@ -77,7 +76,7 @@ export default async function RealEstatePage({ params }: PageProps) {
         points={t.raw("story.points") as string[]}
         mobile="/v3-static/images/story-building-mobile.webp"
         imageAlt={t("story.modelAlt")}
-        closing={testimonial ? <TestimonialCard item={testimonial} /> : <Disclaimer text={t("disclaimer")} />}
+        closing={testimonial ? <TestimonialCard item={testimonial} /> : <p className="border-t border-white/20 pt-6 text-xl font-bold">{t("checks.keysText")}</p>}
       />
       <section className="section bg-white">
         <div className="wrap">
@@ -92,13 +91,8 @@ export default async function RealEstatePage({ params }: PageProps) {
         lead={t("journey.lead")}
         steps={t.raw("journey.steps") as Step[]}
         layout="row"
-        className="bg-mist-blue !pb-12"
+        className="bg-mist-blue"
       />
-      <div className="bg-mist-blue pb-20 sm:pb-28">
-        <div className="wrap">
-          <Disclaimer text={t("disclaimer")} />
-        </div>
-      </div>
       <FormSection title={t("form.title")} body={t("form.body")} page="realEstate" className="bg-mist">
         <EnquiryForm service="realEstate" />
       </FormSection>

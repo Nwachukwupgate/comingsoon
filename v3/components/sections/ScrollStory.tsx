@@ -11,7 +11,7 @@ type Props = {
   title: string;
   lead: string;
   points: string[];
-  /** Shown last: a testimonial when there is one, otherwise the disclaimer. */
+  /** Shown last: a testimonial when there is one, otherwise a closing line. */
   closing: ReactNode;
   /** Phone crop of the still, used when there is no footage. */
   mobile?: string;

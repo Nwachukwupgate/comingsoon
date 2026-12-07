@@ -3,7 +3,7 @@
  * to publish their words, name and company. Do not add invented ones.
  *
  * While this list is empty the testimonial sections do not render, and the
- * scroll stories show a key fact or the disclaimer instead.
+ * scroll stories show a key fact or a closing line instead.
  */
 import type { ServiceKey } from "./services";
 

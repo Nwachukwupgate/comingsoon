@@ -1,7 +1,6 @@
 import { getTranslations } from "@v3/i18n/text";
 import EnquiryForm from "@v3/components/forms/EnquiryForm";
 import CTABand from "@v3/components/sections/CTABand";
-import Disclaimer from "@v3/components/sections/Disclaimer";
 import EarnsFlow from "@v3/components/sections/EarnsFlow";
 import FeatureGrid, { type Feature } from "@v3/components/sections/FeatureGrid";
 import FormSection from "@v3/components/sections/FormSection";
@@ -49,7 +48,7 @@ export default async function LogisticsInvestmentPage({ params }: PageProps) {
         points={t.raw("story.points") as string[]}
         mobile="/v3-static/images/story-truck-mobile.webp"
         imageAlt={t("story.modelAlt")}
-        closing={testimonial ? <TestimonialCard item={testimonial} /> : <Disclaimer text={t("disclaimer")} />}
+        closing={testimonial ? <TestimonialCard item={testimonial} /> : <p className="border-t border-white/20 pt-6 text-xl font-bold">{t("ownership.title")}</p>}
       />
       <ProcessTimeline title={t("process.title")} lead={t("process.lead")} steps={t.raw("process.steps") as Step[]} />
       <section className="section bg-mist-blue">
@@ -66,7 +65,6 @@ export default async function LogisticsInvestmentPage({ params }: PageProps) {
           <div className="mt-12">
             <EarnsFlow />
           </div>
-          <Disclaimer text={t("disclaimer")} className="mt-12" />
         </div>
       </section>
       <FormSection title={t("form.title")} body={t("form.body")} page="logistics" className="bg-mist-blue">
