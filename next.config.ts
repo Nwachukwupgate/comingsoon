@@ -14,20 +14,24 @@ const skip = ["api/", "_next/", ".*\\.", ...locales.map((l) => `${l}(?:/|$)`)].j
 const rest = launched ? `/:path((?!${skip}).+)` : `${basePath}/:path*`;
 const root = basePath || "/";
 
-/* v3 lives in app/v3/[locale], built once per language like v2, and is served
-   at /v3/... in the same way: the language cookie picks the built page. Its own
-   files are in public/v3-static, its API routes in app/v3/api. */
-const v3Rest = `/v3/:path((?!api/|${locales.map((l) => `${l}(?:/|$)`).join("|")}).+)`;
-const v3 = [
+/* v3 is the main site. Its pages live in app/v3/[locale], built once per
+   language, and are served at "/" in the same way as v2: the language cookie
+   picks the built page. Its own files are in public/v3-static and its API routes
+   stay at /v3/api. The paths below are skipped: v2, v3's files and API, other
+   API routes, Next.js files, anything with a file extension, and paths that
+   already start with a language (rewrites run one after another). */
+const mainSkip = ["v2(?:/|$)", "v3(?:/|$)", "v3-static/", "api/", "_next/", "__", ".*\\.", ...locales.map((l) => `${l}(?:/|$)`)].join("|");
+const mainRest = `/:path((?!${mainSkip}).+)`;
+const main = [
   ...others.flatMap((l) => {
     const has = [{ type: "cookie" as const, key: languageCookie, value: l }];
     return [
-      { source: "/v3", has, destination: `/v3/${l}` },
-      { source: v3Rest, has, destination: `/v3/${l}/:path` },
+      { source: "/", has, destination: `/v3/${l}` },
+      { source: mainRest, has, destination: `/v3/${l}/:path` },
     ];
   }),
-  { source: "/v3", destination: `/v3/${defaultLocale}` },
-  { source: v3Rest, destination: `/v3/${defaultLocale}/:path` },
+  { source: "/", destination: `/v3/${defaultLocale}` },
+  { source: mainRest, destination: `/v3/${defaultLocale}/:path` },
 ];
 
 const config: NextConfig = {
@@ -41,9 +45,12 @@ const config: NextConfig = {
       ]),
       // v3's built pages are not public addresses either.
       ...locales.flatMap((l) => [
-        { source: `/v3/${l}`, destination: "/v3", permanent: false },
-        { source: `/v3/${l}/:path*`, destination: "/v3/:path*", permanent: false },
+        { source: `/v3/${l}`, destination: "/", permanent: false },
+        { source: `/v3/${l}/:path*`, destination: "/:path*", permanent: false },
       ]),
+      // v3 used to be at /v3: old links go to the same page at "/". Its API stays.
+      { source: "/v3", destination: "/", permanent: false },
+      { source: "/v3/:path((?!api/).*)", destination: "/:path", permanent: false },
       ...(launched
         ? [
             { source: "/v2", destination: "/", permanent: false },
@@ -55,7 +62,7 @@ const config: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        ...v3,
+        ...main,
         ...others.flatMap((l) => {
           const has = [{ type: "cookie" as const, key: languageCookie, value: l }];
           return [

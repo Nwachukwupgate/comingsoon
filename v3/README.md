@@ -1,24 +1,26 @@
 # Upsworth PMS v3
 
-v3 is part of the main site (the folder above) and is served at `/v3`, next to
-the coming soon page at `/` and v2 at `/v2`. It deploys with the main site: no
-separate project or settings.
+v3 is the main website, served at `/`, with v2 still at `/v2`. Both live in one
+Next.js project (the folder above) and deploy together. Old `/v3/...` links
+redirect to the same page at `/`.
 
 | What | Where |
 | --- | --- |
-| Pages and API routes | `app/v3/[locale]`, `app/v3/api` (in the main site's `app/`) |
+| Pages | `app/v3/[locale]` (in the main site's `app/`), served at `/` |
+| API routes | `app/v3/api`, served at `/v3/api` so they never clash with v2's `/api` |
 | Components, text, settings | this folder, imported as `@v3/...` |
 | Images, footage, logo, link previews | `public/v3-static/` (in the main site's `public/`) |
-| Routing for `/v3/...` and its languages | the main site's `next.config.ts` |
+| Routing for `/` and its languages, and the old `/v3` redirects | the main site's `next.config.ts` |
 
-Run the main site (`npm run dev` in the folder above) and open http://localhost:3000/v3.
+Run the main site (`npm run dev` in the folder above) and open http://localhost:3000.
 
 v2 and v3 share one translation setup, which serves v2's text. So v3's server
 components import `useTranslations`, `getTranslations` and `getMessages` from
 `@v3/i18n/text`, which reads `v3/messages`. Client components use next-intl as
 usual: v3's layout passes them v3's text.
 
-Moving v3 to `/` is not a switch here: it would replace the coming soon page and v2.
+`launched` in `content/site.ts` controls search engines: `true` lets them index
+v3 and lists its pages in `/sitemap.xml`; `false` adds a noindex tag again.
 
 ## Environment variables
 
@@ -26,7 +28,7 @@ The main site's variables (its `.env.example`) cover v3 too.
 
 | Name | Needed | Purpose |
 | --- | --- | --- |
-| `RESEND_API_KEY` | Yes | Sends the enquiry and signup emails. A send-only key is enough |
+| `RESEND_API_KEY` | Yes | Sends the enquiry emails. A send-only key is enough |
 | `ENQUIRY_FROM` | No | Sender. Default `Upsworth Website <website@upsworth-pms.com>` |
 | `ENQUIRY_TO` | No | Where emails go. Default `info@upsworth-pms.com` |
 

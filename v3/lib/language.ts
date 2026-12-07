@@ -1,7 +1,7 @@
 "use client";
 
 import { languageCookie, type Locale } from "@v3/i18n/config";
-import { basePath } from "@v3/content/site";
+import { apiPath } from "@v3/content/site";
 
 /** Forms listen for this and keep their answers. See components/forms/useEnquiry.ts. */
 export const languageEvent = "upsworth:language";
@@ -16,7 +16,7 @@ export async function switchLanguage(to: Locale) {
   const body = new FormData();
   body.set("to", to);
   body.set("path", location.pathname);
-  const res = await fetch(`${basePath}/api/language`, { method: "POST", body, redirect: "manual" });
+  const res = await fetch(`${apiPath}/language`, { method: "POST", body, redirect: "manual" });
   // A redirect answer is opaque here, and means the cookie was set.
   if (res.type !== "opaqueredirect" && !res.ok) throw new Error("language");
   location.reload();

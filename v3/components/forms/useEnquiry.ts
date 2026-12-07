@@ -3,7 +3,7 @@
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { languageEvent } from "@v3/lib/language";
-import { basePath } from "@v3/content/site";
+import { apiPath } from "@v3/content/site";
 
 export type Status = "idle" | "sending" | "sent" | "failed";
 
@@ -82,7 +82,7 @@ export function useEnquiry(initial: Record<string, string>, firstStep = 0) {
   async function send(payload: object) {
     setStatus("sending");
     try {
-      const res = await fetch(`${basePath}/api/enquiry`, {
+      const res = await fetch(`${apiPath}/enquiry`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...payload, website: values.website ?? "", page: location.href, locale }),

@@ -48,7 +48,7 @@ export default async function LogisticsInvestmentPage({ params }: PageProps) {
         points={t.raw("story.points") as string[]}
         mobile="/v3-static/images/story-truck-mobile.webp"
         imageAlt={t("story.modelAlt")}
-        closing={testimonial ? <TestimonialCard item={testimonial} /> : <p className="border-t border-white/20 pt-6 text-xl font-bold">{t("ownership.title")}</p>}
+        closing={testimonial ? <TestimonialCard item={testimonial} /> : <p className="border-t border-white/20 pt-6 text-xl font-bold">{t("cta.body")}</p>}
       />
       <ProcessTimeline title={t("process.title")} lead={t("process.lead")} steps={t.raw("process.steps") as Step[]} />
       <section className="section bg-mist-blue">

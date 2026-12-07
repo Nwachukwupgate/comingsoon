@@ -1,12 +1,14 @@
 # Upsworth PMS
 
-One Next.js project with three parts:
+One Next.js project with two sites:
 
 | Address | What it is | Code |
 | --- | --- | --- |
-| `/` | Coming soon page | `pages/index.tsx` |
-| `/v2` | New marketing website (hidden from search engines until launch) | `app/[locale]` |
-| `/v3` | v3 of the website, with scroll-played footage (hidden from search engines) | `app/v3/[locale]` and `v3/`; see `v3/README.md` |
+| `/` | The main website (v3), with scroll-played footage. Search engines may index it | `app/v3/[locale]` and `v3/`; see `v3/README.md` |
+| `/v2` | The previous website, kept online and hidden from search engines | `app/[locale]` |
+
+Old `/v3/...` links redirect to the same page at `/`. The coming soon page that
+used to be at `/` was removed; it is in the git history.
 
 ## Run it
 
@@ -17,19 +19,14 @@ npm install
 npm run dev
 ```
 
-Coming soon: http://localhost:3000. New site: http://localhost:3000/v2. v3: http://localhost:3000/v3
+Main site: http://localhost:3000. v2: http://localhost:3000/v2
 
 Other commands: `npm run build`, `npm start`, `npm run lint`, `npm run type-check`.
 
-## Launch the new site
+## v2
 
-In `content/site.ts`, change `launched` to `true` and deploy. Then:
-
-- the new site moves to `/` and replaces the coming soon page,
-- `/v2/...` links redirect to the new addresses,
-- the no-index tag is removed and `sitemap.xml` lists every page.
-
-Set it back to `false` to undo.
+v2's settings are in `content/site.ts`. Keep `launched` there set to `false`:
+v3 is the main site at `/`, and `true` would move v2 there too.
 
 ## Environment variables
 
@@ -37,7 +34,7 @@ Copy `.env.example` to `.env`. On the host, add the same names in its settings.
 
 | Name | Needed | Purpose |
 | --- | --- | --- |
-| `RESEND_API_KEY` | Yes | Sends the enquiry and signup emails. A send-only key is enough |
+| `RESEND_API_KEY` | Yes | Sends the enquiry emails. A send-only key is enough |
 | `ENQUIRY_FROM` | No | Sender. Default `Upsworth Website <website@upsworth-pms.com>` |
 | `ENQUIRY_TO` | No | Where emails go. Default `info@upsworth-pms.com` |
 
