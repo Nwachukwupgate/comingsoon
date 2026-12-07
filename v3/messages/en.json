@@ -57,7 +57,6 @@
     "office": "Office",
     "phone": "Phone",
     "stepOf": "Step {number}",
-    "disclaimer": "Please note",
     "addressLine1": "Office 408, Elite Business Center",
     "addressLine2": "Al Barsha 1, Dubai, UAE",
     "switchLanguage": "Change language",
@@ -437,7 +436,6 @@
       "less": "minus",
       "is": "equals"
     },
-    "disclaimer": "Income is activity based: higher utilization can improve it, while downtime, repairs or weak routes can reduce it. Returns are not fixed or guaranteed.",
     "form": {
       "title": "Talk to us about logistics investment",
       "body": "Share your goals and we will arrange a consultation."
@@ -564,7 +562,6 @@
         }
       ]
     },
-    "disclaimer": "Rental income and property values depend on market conditions.",
     "form": {
       "title": "Talk to us about real estate",
       "body": "Tell us whether you are buying off plan, buying a ready property, or already own a property that needs managing."

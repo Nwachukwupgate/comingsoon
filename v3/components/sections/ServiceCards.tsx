@@ -9,7 +9,6 @@ import { serviceFootage, services, servicePath, type ServiceKey } from "@v3/cont
 import { testimonials } from "@v3/content/testimonials";
 import { footage } from "@v3/lib/footage";
 import LoopVideo from "@v3/components/footage/LoopVideo";
-import Disclaimer from "./Disclaimer";
 import ServiceStory from "./ServiceStory";
 import TestimonialCard from "./TestimonialCard";
 
@@ -34,8 +33,8 @@ export default function ServiceCards() {
   // What each service shows as the visitor scrolls: highlights, then the closing.
   const content: Record<ServiceKey, { points: string[]; closing: ReactNode }> = {
     project: { points: titles("project.sub"), closing: fact("thirdParty.items", 2) },
-    logistics: { points: titles("logistics.keyPoints"), closing: <Disclaimer text={t("logistics.disclaimer")} compact /> },
-    realEstate: { points: titles("realEstate.checks.items"), closing: <Disclaimer text={t("realEstate.disclaimer")} compact /> },
+    logistics: { points: titles("logistics.keyPoints"), closing: <Fact title={t("logistics.ownership.title")} text={t("logistics.ownership.body")} /> },
+    realEstate: { points: titles("realEstate.checks.items"), closing: <Fact title={t("realEstate.checks.keysTitle")} text={t("realEstate.checks.keysText")} /> },
     sourcing: { points: titles("sourcing.what.items"), closing: fact("home.trust.items", 3) },
     procurement: { points: titles("procurement.what.items"), closing: fact("thirdParty.items", 1) },
   };

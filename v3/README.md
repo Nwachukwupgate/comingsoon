@@ -61,11 +61,10 @@ no testimonial shows anywhere. Once added, on desktop:
 
 - one without `service` becomes the last message as visitors scroll the home hero,
 - one with `service` closes that service in the home services section, replacing
-  the key fact or disclaimer card there,
+  the key fact card there,
 - `service: "logistics"` or `"realEstate"` also closes that page's scroll story.
 
-The disclaimers still appear further down both investment pages. Keep each quote
-under about 160 characters so it fits the services section on small laptops.
+Keep each quote under about 160 characters so it fits the services section on small laptops.
 
 **Investor login:** set `features.investorLogin` to `true` in `content/site.ts`.
 
