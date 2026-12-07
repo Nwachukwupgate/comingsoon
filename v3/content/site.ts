@@ -5,14 +5,16 @@
  */
 
 /**
- * v3 is part of the main site and lives at "/v3". Until launch its pages tell
- * search engines not to index them. Moving v3 to "/" is a separate change:
- * it replaces the coming soon page and v2 (see the main site's README).
+ * v3 is the main site, served at "/". Search engines may index it.
+ * v2 is still at "/v2", hidden from search engines.
  */
-export const launched: boolean = false;
+export const launched: boolean = true;
 
 /** Path v3 is served from. Every internal link uses this. */
-export const basePath = "/v3";
+export const basePath = "";
+
+/** v3's API routes (app/v3/api). They stay under /v3 so they never clash with v2's /api. */
+export const apiPath = "/v3/api";
 
 export const site = {
   name: "Upsworth PMS",

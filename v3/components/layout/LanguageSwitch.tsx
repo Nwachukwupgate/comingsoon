@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent } from "react";
 import { languageNames, locales } from "@v3/i18n/config";
 import { savedLanguage, switchLanguage } from "@v3/lib/language";
-import { basePath } from "@v3/content/site";
+import { apiPath } from "@v3/content/site";
 
 /** Button named in the language it switches to. The form also works without JavaScript. */
 export default function LanguageSwitch({ className = "" }: { className?: string }) {
@@ -37,7 +37,7 @@ export default function LanguageSwitch({ className = "" }: { className?: string 
   }
 
   return (
-    <form method="post" action={`${basePath}/api/language`} onSubmit={submit} className={className}>
+    <form method="post" action={`${apiPath}/language`} onSubmit={submit} className={className}>
       <input type="hidden" name="to" value={next} />
       <input type="hidden" name="path" value="" />
       <button

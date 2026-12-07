@@ -5,11 +5,8 @@
  */
 
 /**
- * LAUNCH SWITCH
- * false: the coming soon page stays at "/", the new site is at "/v2" and is
- *        hidden from search engines.
- * true:  the new site moves to "/", "/v2/..." redirects to it, and search
- *        engines may index it.
+ * v2 stays at "/v2", hidden from search engines. Keep this false: v3 is the
+ * main site at "/" (v3/content/site.ts), and true would move v2 there too.
  */
 export const launched: boolean = false;
 
